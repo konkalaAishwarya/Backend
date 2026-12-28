@@ -7,30 +7,28 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Health check
+// Import routes
+const authRoutes = require("./routes/authRoutes");
+const tenantRoutes = require("./routes/tenantRoutes");
+const ownerRoutes = require("./routes/ownerRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+
+// Home route
 app.get("/", (req, res) => {
   res.send("TenantOS Backend Running");
 });
 
+// Health route
 app.get("/api/health", (req, res) => {
   res.json({
     message: "TenantOS API is healthy"
   });
 });
 
-// Authentication routes
-const authRoutes = require("./routes/authRoutes");
+// Register routes
 app.use("/api/auth", authRoutes);
-
-// Authentication middleware
-const authMiddleware = require("./middleware/authMiddleware");
-
-// Protected API
-app.get("/api/protected", authMiddleware, (req, res) => {
-  res.status(200).json({
-    message: "Access granted! You are authenticated.",
-    user: req.user
-  });
-});
+app.use("/api/tenant", tenantRoutes);
+app.use("/api/owner", ownerRoutes);
+app.use("/api/admin", adminRoutes);
 
 module.exports = app;
