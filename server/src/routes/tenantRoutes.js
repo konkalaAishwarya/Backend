@@ -5,6 +5,11 @@ const router = express.Router();
 const authMiddleware = require("../middleware/authMiddleware");
 const roleMiddleware = require("../middleware/roleMiddleware");
 
+const {
+  getTenantProfile
+} = require("../controllers/tenantController");
+
+// Tenant Dashboard
 router.get(
   "/dashboard",
   authMiddleware,
@@ -19,6 +24,14 @@ router.get(
       }
     });
   }
+);
+
+// Tenant Profile
+router.get(
+  "/profile",
+  authMiddleware,
+  roleMiddleware("tenant"),
+  getTenantProfile
 );
 
 module.exports = router;
